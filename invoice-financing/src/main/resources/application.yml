@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: invoice-financing
+
+server:
+  port: 8080
+
+financing:
+  policy-version: "1.0"
+
+  eligibility:
+    supported-currency: EUR
+    minimum-invoice-amount: 1000.00
+    maximum-invoice-amount: 500000.00
+    maximum-tenor-days: 120
+
+  exposure:
+    maximum-debtor-exposure: 250000.00
+
+  pricing:
+    low-risk:
+      advance-rate: 0.90
+      fee-rate-per-30-days: 0.0075
+
+    medium-risk:
+      advance-rate: 0.80
+      fee-rate-per-30-days: 0.0125
