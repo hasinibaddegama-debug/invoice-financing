@@ -1,7 +1,10 @@
 package com.saba.financing.infrastructure.config;
 
 import com.saba.financing.domain.policy.FinancingPolicy;
+import com.saba.financing.domain.pricing.FinancingCalculator;
+import com.saba.financing.domain.pricing.RiskBasedPricingStrategy;
 import com.saba.financing.domain.rule.EligibilityRuleEngine;
+import com.saba.financing.domain.rule.ExposureRule;
 import com.saba.financing.domain.rule.rules.*;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -43,5 +46,23 @@ public class FinancingConfiguration {
                         new DebtorRiskRule()
                 )
         );
+    }
+
+    @Bean
+    public RiskBasedPricingStrategy riskBasedPricingStrategy() {
+
+        return new RiskBasedPricingStrategy();
+    }
+
+    @Bean
+    public FinancingCalculator financingCalculator() {
+
+        return new FinancingCalculator();
+    }
+
+    @Bean
+    public ExposureRule exposureRule() {
+
+        return new ExposureRule();
     }
 }
