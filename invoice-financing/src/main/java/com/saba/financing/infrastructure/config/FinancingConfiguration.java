@@ -5,6 +5,7 @@ import com.saba.financing.domain.pricing.FinancingCalculator;
 import com.saba.financing.domain.pricing.RiskBasedPricingStrategy;
 import com.saba.financing.domain.rule.EligibilityRuleEngine;
 import com.saba.financing.domain.rule.ExposureRule;
+import com.saba.financing.domain.rule.FinancialTermsRule;
 import com.saba.financing.domain.rule.rules.*;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -27,7 +28,6 @@ public class FinancingConfiguration {
 
     @Bean
     public Clock clock() {
-
         return Clock.systemUTC();
     }
 
@@ -50,19 +50,21 @@ public class FinancingConfiguration {
 
     @Bean
     public RiskBasedPricingStrategy riskBasedPricingStrategy() {
-
         return new RiskBasedPricingStrategy();
     }
 
     @Bean
     public FinancingCalculator financingCalculator() {
-
         return new FinancingCalculator();
     }
 
     @Bean
     public ExposureRule exposureRule() {
-
         return new ExposureRule();
+    }
+
+    @Bean
+    public FinancialTermsRule financialTermsRule() {
+        return new FinancialTermsRule();
     }
 }
